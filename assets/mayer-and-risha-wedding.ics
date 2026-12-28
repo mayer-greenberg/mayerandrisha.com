@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mayer & Risha//Wedding//EN
+BEGIN:VEVENT
+UID:mayer-and-risha-wedding-20270217@mayerandrisha.com
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Mayer & Risha's Wedding
+LOCATION:Fleur de Lis Event Center\, 1645 N Causeway Blvd\, Mandeville\, LA
+DESCRIPTION:Save the date — Mayer & Risha\nWednesday\, February 17\, 2027 · Yud Adar Alef\, 5787\nFleur de Lis Event Center\, 1645 N Causeway Blvd\, Mandeville\, Louisiana\nhttps://mayerandrisha.com
+URL:https://mayerandrisha.com
+END:VEVENT
+END:VCALENDAR
