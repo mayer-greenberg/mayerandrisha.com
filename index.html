@@ -430,10 +430,32 @@
         background: rgba(124, 90, 45, 0.65);
       }
 
+      /* The date and the venue/address are each one quiet
+         button: tapping either opens the same choices as the
+         small explicit link beneath it (Add to Calendar /
+         Get Directions). No chrome of their own — the links
+         below carry the affordance. */
+      .detail-block {
+        display: block;
+        margin: 0 auto;
+        padding: 4px 10px;
+        font: inherit;
+        color: inherit;
+        text-align: center;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      .detail-block:focus-visible {
+        outline: 1px solid rgba(124, 90, 45, 0.6);
+        outline-offset: 3px;
+      }
+
       /* The date as a pair: the English date in letter-spaced
          caps, the Hebrew date in italic directly beneath it —
          one balanced block, both years included. */
       .date {
+        display: block;
         font-size: clamp(0.8rem, 3.4vw, 1.28rem);
         font-weight: 600;
         line-height: 1.5;
@@ -449,6 +471,7 @@
         margin: 0 0.3em;
       }
       .details .date-hebrew {
+        display: block;
         margin-top: 0.3em;
         font-size: clamp(1.12rem, 4.4vw, 1.6rem);
         font-style: italic;
@@ -458,13 +481,18 @@
         color: var(--bronze);
       }
 
-      /* ── Add to Calendar: a small, quiet link under the date,
-         opening Google / Apple / Outlook choices. All-day event
-         until the wedding times are finalised. ── */
-      .add-calendar {
-        margin-top: clamp(14px, 2.2vh, 20px);
+      /* ── Add to Calendar / Get Directions: one shared style
+         for both small, explicit links under the date and the
+         address — discreet bronze-gold text links with matching
+         icons and spacing, so neither competes with RSVP.
+         Each opens its choices (Google / Apple / Outlook for
+         the calendar; Google / Apple Maps for directions).
+         The calendar event is all-day until the wedding times
+         are finalised. ── */
+      .detail-action {
+        margin-top: clamp(12px, 2vh, 18px);
       }
-      .add-calendar-toggle {
+      .detail-action-toggle {
         display: inline-flex;
         align-items: center;
         gap: 9px;
@@ -482,22 +510,22 @@
         cursor: pointer;
         transition: color 0.2s ease, border-color 0.2s ease;
       }
-      .add-calendar-toggle svg {
+      .detail-action-toggle svg {
         width: 15px;
         height: 15px;
         flex: none;
         margin-left: -0.3em;
       }
-      .add-calendar-toggle:hover,
-      .add-calendar-toggle[aria-expanded="true"] {
+      .detail-action-toggle:hover,
+      .detail-action-toggle[aria-expanded="true"] {
         color: var(--bronze-deep);
         border-bottom-color: rgba(124, 90, 45, 0.75);
       }
-      .add-calendar-toggle:focus-visible {
+      .detail-action-toggle:focus-visible {
         outline: 1px solid rgba(124, 90, 45, 0.6);
         outline-offset: 3px;
       }
-      .add-calendar-options {
+      .detail-options {
         margin-top: 12px;
         display: flex;
         align-items: center;
@@ -508,9 +536,9 @@
         font-style: italic;
         font-weight: 500;
       }
-      .add-calendar-options[hidden] { display: none; }
-      .add-calendar-options a,
-      .add-calendar-options button {
+      .detail-options[hidden] { display: none; }
+      .detail-options a,
+      .detail-options button {
         padding: 6px 4px;
         font: inherit;
         color: var(--bronze);
@@ -521,34 +549,37 @@
         text-underline-offset: 4px;
         cursor: pointer;
       }
-      .add-calendar-options a:hover,
-      .add-calendar-options button:hover {
+      .detail-options a:hover,
+      .detail-options button:hover {
         color: var(--bronze-deep);
         text-decoration-color: rgba(124, 90, 45, 0.8);
       }
-      .add-calendar-options a:focus-visible,
-      .add-calendar-options button:focus-visible {
+      .detail-options a:focus-visible,
+      .detail-options button:focus-visible {
         outline: 1px solid rgba(124, 90, 45, 0.6);
         outline-offset: 2px;
       }
-      .add-calendar-options .dot {
+      .detail-options .dot {
         width: 5px;
         height: 5px;
         transform: rotate(45deg);
         background: rgba(124, 90, 45, 0.55);
       }
       @media (prefers-reduced-motion: no-preference) {
-        .add-calendar-options:not([hidden]) {
-          animation: calendar-options-in 0.3s ease both;
+        .detail-options:not([hidden]) {
+          animation: detail-options-in 0.3s ease both;
         }
-        @keyframes calendar-options-in {
+        @keyframes detail-options-in {
           from { opacity: 0; transform: translateY(-4px); }
           to { opacity: 1; transform: translateY(0); }
         }
       }
 
+      .venue-block {
+        margin-top: clamp(16px, 2.4vh, 24px);
+      }
       .details .venue {
-        margin-top: clamp(18px, 2.6vh, 26px);
+        display: block;
         font-size: clamp(0.88rem, 3.6vw, 1.4rem);
         font-weight: 600;
         line-height: 1.6;
@@ -560,11 +591,12 @@
       }
 
       .details .address {
-        margin-top: clamp(10px, 1.6vh, 16px);
+        display: block;
+        margin-top: clamp(8px, 1.4vh, 14px);
         font-size: clamp(1.12rem, 4.2vw, 1.55rem);
         font-style: italic;
         font-weight: 500;
-        line-height: 1.85;
+        line-height: 1.75;
         color: var(--bronze);
       }
 
@@ -684,7 +716,7 @@
         h1 { font-size: clamp(3.4rem, 17vh, 6rem); margin-top: 14px; }
         .details { margin-top: 20px; }
         .details-rule { margin-bottom: 14px; }
-        .venue { margin-top: 12px; }
+        .venue-block { margin-top: 12px; }
         .address { margin-top: 10px; line-height: 1.6; }
         .countdown { margin-top: 20px; }
         .countdown-rule { margin-bottom: 10px; }
@@ -711,16 +743,29 @@
 
         <div class="details">
           <div class="details-rule" aria-hidden="true"><span class="diamond"></span></div>
-          <p class="date">Wednesday<span class="sep" aria-hidden="true">·</span>February 17, 2027</p>
-          <p class="date-hebrew">Yud Adar Alef, 5787</p>
 
-          <!-- Add to Calendar: all-day event on February 17, 2027
-               until the wedding times are finalised. -->
-          <div class="add-calendar">
+          <!-- The date itself is clickable, opening the same
+               Add to Calendar choices as the link beneath it.
+               All-day event on February 17, 2027 until the
+               wedding times are finalised. -->
+          <button
+            class="detail-block"
+            type="button"
+            data-detail-toggle="add-calendar-options"
+            aria-expanded="false"
+            aria-controls="add-calendar-options"
+            aria-label="Wednesday, February 17, 2027, Yud Adar Alef, 5787 — add to calendar"
+          >
+            <span class="date">Wednesday<span class="sep" aria-hidden="true">·</span>February 17, 2027</span>
+            <span class="date-hebrew">Yud Adar Alef, 5787</span>
+          </button>
+
+          <div class="detail-action">
             <button
-              class="add-calendar-toggle"
+              class="detail-action-toggle"
               id="add-calendar-toggle"
               type="button"
+              data-detail-toggle="add-calendar-options"
               aria-expanded="false"
               aria-controls="add-calendar-options"
             >
@@ -730,7 +775,7 @@
               </svg>
               Add to Calendar
             </button>
-            <div class="add-calendar-options" id="add-calendar-options" hidden>
+            <div class="detail-options" id="add-calendar-options" hidden>
               <a
                 href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mayer+%26+Risha%27s+Wedding&amp;dates=20270217%2F20270218&amp;details=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
                 target="_blank"
@@ -747,8 +792,50 @@
             </div>
           </div>
 
-          <p class="venue">Fleur de Lis Event Center</p>
-          <p class="address">1645 N Causeway Blvd<br />Mandeville, Louisiana</p>
+          <!-- The venue and address are clickable too, opening
+               the same Get Directions choices as the link
+               beneath them. -->
+          <button
+            class="detail-block venue-block"
+            type="button"
+            data-detail-toggle="directions-options"
+            aria-expanded="false"
+            aria-controls="directions-options"
+            aria-label="Fleur de Lis Event Center, 1645 N Causeway Blvd, Mandeville, Louisiana — get directions"
+          >
+            <span class="venue">Fleur de Lis Event Center</span>
+            <span class="address">1645 N Causeway Blvd<br />Mandeville, Louisiana</span>
+          </button>
+
+          <div class="detail-action">
+            <button
+              class="detail-action-toggle"
+              id="directions-toggle"
+              type="button"
+              data-detail-toggle="directions-options"
+              aria-expanded="false"
+              aria-controls="directions-options"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21Z" />
+                <circle cx="12" cy="10.8" r="2.3" />
+              </svg>
+              Get Directions
+            </button>
+            <div class="detail-options" id="directions-options" hidden>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Google Maps</a>
+              <span class="dot" aria-hidden="true"></span>
+              <a
+                href="https://maps.apple.com/?daddr=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Apple Maps</a>
+            </div>
+          </div>
         </div>
 
         <!-- Live countdown to the wedding, Wednesday, February 17,
@@ -888,17 +975,37 @@
 
     <script>
       (function () {
-        // Add to Calendar: reveal Google / Apple / Outlook choices.
-        // All-day event on February 17, 2027 until times are final.
-        var toggle = document.getElementById("add-calendar-toggle");
-        var options = document.getElementById("add-calendar-options");
+        // Add to Calendar / Get Directions: reveal the choices.
+        // Each set has two triggers — the date or address block
+        // itself, and the small explicit link beneath it — kept
+        // in sync; opening one set closes the other.
+        // Calendar event is all-day on February 17, 2027 until
+        // times are final.
+        var toggles = document.querySelectorAll("[data-detail-toggle]");
         var apple = document.getElementById("add-calendar-apple");
-        if (!toggle || !options) return;
 
-        toggle.addEventListener("click", function () {
-          var open = options.hidden;
+        function setOpen(optionsId, open) {
+          var options = document.getElementById(optionsId);
+          if (!options) return;
           options.hidden = !open;
-          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggles.forEach(function (toggle) {
+            if (toggle.getAttribute("data-detail-toggle") === optionsId) {
+              toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            }
+          });
+        }
+
+        toggles.forEach(function (toggle) {
+          toggle.addEventListener("click", function () {
+            var optionsId = toggle.getAttribute("data-detail-toggle");
+            var options = document.getElementById(optionsId);
+            if (!options) return;
+            var open = options.hidden;
+            ["add-calendar-options", "directions-options"].forEach(function (id) {
+              if (id !== optionsId) setOpen(id, false);
+            });
+            setOpen(optionsId, open);
+          });
         });
 
         // Apple Calendar: hand over a standard .ics file.
