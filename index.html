@@ -8,10 +8,37 @@
     <meta name="color-scheme" content="light" />
     <meta
       name="description"
-      content="Save the date — Mayer &amp; Risha, Wednesday, February 17, Yud Adar Alef, Fleur de Lis Event Center, Mandeville, Louisiana."
+      content="Save the date — Mayer &amp; Risha, Wednesday, February 17, 2027 · Yud Adar Alef, 5787, Fleur de Lis Event Center, Mandeville, Louisiana."
     />
     <link rel="icon" href="data:," />
     <title>Mayer &amp; Risha</title>
+
+    <!-- Link preview (WhatsApp, iMessage, social): the save-the-date
+         card, 1200 × 630. Absolute URLs, as scrapers require. -->
+    <link rel="canonical" href="https://mayerandrisha.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mayer &amp; Risha" />
+    <meta property="og:url" content="https://mayerandrisha.com/" />
+    <meta property="og:title" content="Mayer &amp; Risha — Save the Date" />
+    <meta
+      property="og:description"
+      content="Wednesday, February 17, 2027 · Yud Adar Alef, 5787 — Fleur de Lis Event Center, Mandeville, Louisiana."
+    />
+    <meta property="og:image" content="https://mayerandrisha.com/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Save the date for the wedding of Mayer &amp; Risha — Wednesday, February 17, 2027, Yud Adar Alef, 5787, Fleur de Lis Event Center, Mandeville, Louisiana."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mayer &amp; Risha — Save the Date" />
+    <meta
+      name="twitter:description"
+      content="Wednesday, February 17, 2027 · Yud Adar Alef, 5787 — Fleur de Lis Event Center, Mandeville, Louisiana."
+    />
+    <meta name="twitter:image" content="https://mayerandrisha.com/assets/og-image.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -248,8 +275,8 @@
         color: var(--bronze);
       }
 
-      .coming-soon,
-      .panel-cta {
+      /* "Coming Soon" stays a quiet label… */
+      .coming-soon {
         margin: clamp(22px, 3.5vh, 34px) 0 0;
         font-size: clamp(0.82rem, 3vw, 0.98rem);
         font-weight: 600;
@@ -257,6 +284,33 @@
         text-indent: 0.36em;
         text-transform: uppercase;
         color: var(--bronze-soft);
+      }
+
+      /* …while the RSVP call to action is a real button: filled
+         antique bronze with ivory letter-spaced caps and a fine
+         double frame, inviting a tap without breaking the
+         engraved-card restraint. */
+      .panel-cta {
+        display: inline-block;
+        margin: clamp(24px, 3.5vh, 36px) 0 6px;
+        padding: 15px 38px 14px;
+        font-size: clamp(0.88rem, 3.2vw, 1.02rem);
+        font-weight: 600;
+        letter-spacing: 0.32em;
+        text-indent: 0.32em;
+        text-transform: uppercase;
+        color: #fffaf0;
+        background: linear-gradient(165deg, #8a6a3c 0%, #7c5a2d 55%, #6f5027 100%);
+        border: 1px solid var(--bronze-deep);
+        outline: 1px solid rgba(124, 90, 45, 0.5);
+        outline-offset: 4px;
+        box-shadow: 0 10px 24px rgba(111, 80, 39, 0.22);
+        transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      }
+      .panel-cta .cta-arrow {
+        letter-spacing: 0;
+        text-indent: 0;
+        margin-left: 0.55em;
       }
 
       /* A panel that is itself a link (the RSVP box, out to WithJoy):
@@ -274,7 +328,15 @@
         border-color: rgba(124, 90, 45, 0.75);
         box-shadow: 0 22px 50px rgba(111, 80, 39, 0.16);
       }
-      .panel--link:hover .panel-cta { color: var(--bronze-deep); }
+      .panel--link:hover .panel-cta {
+        background: linear-gradient(165deg, #7c5a2d 0%, #6f5027 55%, #5f431f 100%);
+        box-shadow: 0 14px 30px rgba(111, 80, 39, 0.3);
+        transform: translateY(-1px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .panel-cta { transition: none; }
+        .panel--link:hover .panel-cta { transform: none; }
+      }
       .panel-link:focus-visible {
         outline: 2px solid rgba(124, 90, 45, 0.7);
         outline-offset: 4px;
@@ -342,7 +404,7 @@
          letter-spaced serif caps over an italic address. The
          countdown's matching rule below frames the block. */
       .details {
-        margin-top: clamp(28px, 4.5vh, 48px);
+        margin-top: clamp(22px, 3.5vh, 40px);
       }
       .details p { margin: 0; }
 
@@ -368,12 +430,15 @@
         background: rgba(124, 90, 45, 0.65);
       }
 
+      /* The date as a pair: the English date in letter-spaced
+         caps, the Hebrew date in italic directly beneath it —
+         one balanced block, both years included. */
       .date {
-        font-size: clamp(0.72rem, 3vw, 1.22rem);
+        font-size: clamp(0.8rem, 3.4vw, 1.28rem);
         font-weight: 600;
-        line-height: 1.6;
-        letter-spacing: 0.24em;
-        text-indent: 0.24em;
+        line-height: 1.5;
+        letter-spacing: 0.26em;
+        text-indent: 0.26em;
         text-transform: uppercase;
         white-space: nowrap;
         color: var(--bronze-deep);
@@ -381,11 +446,109 @@
       .date .sep {
         font-weight: 400;
         color: var(--bronze-soft);
-        margin: 0 0.35em;
+        margin: 0 0.3em;
+      }
+      .details .date-hebrew {
+        margin-top: 0.3em;
+        font-size: clamp(1.12rem, 4.4vw, 1.6rem);
+        font-style: italic;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0.04em;
+        color: var(--bronze);
       }
 
-      .venue {
-        margin-top: clamp(18px, 2.8vh, 28px);
+      /* ── Add to Calendar: a small, quiet link under the date,
+         opening Google / Apple / Outlook choices. All-day event
+         until the wedding times are finalised. ── */
+      .add-calendar {
+        margin-top: clamp(14px, 2.2vh, 20px);
+      }
+      .add-calendar-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 10px;
+        font-family: var(--font-serif);
+        font-size: clamp(0.78rem, 3vw, 0.92rem);
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        text-transform: uppercase;
+        color: var(--bronze-soft);
+        background: none;
+        border: 0;
+        border-bottom: 1px solid rgba(124, 90, 45, 0.35);
+        cursor: pointer;
+        transition: color 0.2s ease, border-color 0.2s ease;
+      }
+      .add-calendar-toggle svg {
+        width: 15px;
+        height: 15px;
+        flex: none;
+        margin-left: -0.3em;
+      }
+      .add-calendar-toggle:hover,
+      .add-calendar-toggle[aria-expanded="true"] {
+        color: var(--bronze-deep);
+        border-bottom-color: rgba(124, 90, 45, 0.75);
+      }
+      .add-calendar-toggle:focus-visible {
+        outline: 1px solid rgba(124, 90, 45, 0.6);
+        outline-offset: 3px;
+      }
+      .add-calendar-options {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+        font-style: italic;
+        font-weight: 500;
+      }
+      .add-calendar-options[hidden] { display: none; }
+      .add-calendar-options a,
+      .add-calendar-options button {
+        padding: 6px 4px;
+        font: inherit;
+        color: var(--bronze);
+        background: none;
+        border: 0;
+        text-decoration: underline;
+        text-decoration-color: rgba(124, 90, 45, 0.4);
+        text-underline-offset: 4px;
+        cursor: pointer;
+      }
+      .add-calendar-options a:hover,
+      .add-calendar-options button:hover {
+        color: var(--bronze-deep);
+        text-decoration-color: rgba(124, 90, 45, 0.8);
+      }
+      .add-calendar-options a:focus-visible,
+      .add-calendar-options button:focus-visible {
+        outline: 1px solid rgba(124, 90, 45, 0.6);
+        outline-offset: 2px;
+      }
+      .add-calendar-options .dot {
+        width: 5px;
+        height: 5px;
+        transform: rotate(45deg);
+        background: rgba(124, 90, 45, 0.55);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .add-calendar-options:not([hidden]) {
+          animation: calendar-options-in 0.3s ease both;
+        }
+        @keyframes calendar-options-in {
+          from { opacity: 0; transform: translateY(-4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      }
+
+      .details .venue {
+        margin-top: clamp(18px, 2.6vh, 26px);
         font-size: clamp(0.88rem, 3.6vw, 1.4rem);
         font-weight: 600;
         line-height: 1.6;
@@ -396,8 +559,8 @@
         color: var(--bronze-deep);
       }
 
-      .address {
-        margin-top: clamp(16px, 2.4vh, 24px);
+      .details .address {
+        margin-top: clamp(10px, 1.6vh, 16px);
         font-size: clamp(1.12rem, 4.2vw, 1.55rem);
         font-style: italic;
         font-weight: 500;
@@ -409,7 +572,7 @@
          Quiet bronze serif numerals under a hairline, in the same
          letter-spaced caps as the date above. */
       .countdown {
-        margin-top: clamp(30px, 4.5vh, 48px);
+        margin-top: clamp(24px, 3.5vh, 40px);
       }
       .countdown-rule {
         display: flex;
@@ -503,7 +666,7 @@
 
       @media (max-width: 600px) {
         .branch { width: min(280px, 42vw); opacity: 0.78; }
-        .date { letter-spacing: 0.14em; text-indent: 0.14em; }
+        .date { letter-spacing: 0.15em; text-indent: 0.15em; }
         .venue { letter-spacing: 0.2em; text-indent: 0.2em; }
         .save-the-date { letter-spacing: 0.36em; text-indent: 0.36em; }
         .panel { padding: 44px 22px; }
@@ -548,7 +711,42 @@
 
         <div class="details">
           <div class="details-rule" aria-hidden="true"><span class="diamond"></span></div>
-          <p class="date">Wednesday<span class="sep" aria-hidden="true">|</span>February 17<span class="sep" aria-hidden="true">|</span>Yud Adar Alef</p>
+          <p class="date">Wednesday<span class="sep" aria-hidden="true">·</span>February 17, 2027</p>
+          <p class="date-hebrew">Yud Adar Alef, 5787</p>
+
+          <!-- Add to Calendar: all-day event on February 17, 2027
+               until the wedding times are finalised. -->
+          <div class="add-calendar">
+            <button
+              class="add-calendar-toggle"
+              id="add-calendar-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="add-calendar-options"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
+                <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+              </svg>
+              Add to Calendar
+            </button>
+            <div class="add-calendar-options" id="add-calendar-options" hidden>
+              <a
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mayer+%26+Risha%27s+Wedding&amp;dates=20270217%2F20270218&amp;details=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Google Calendar</a>
+              <span class="dot" aria-hidden="true"></span>
+              <button type="button" id="add-calendar-apple">Apple Calendar</button>
+              <span class="dot" aria-hidden="true"></span>
+              <a
+                href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Mayer+%26+Risha%27s+Wedding&amp;startdt=2027-02-17&amp;enddt=2027-02-18&amp;allday=true&amp;body=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Outlook</a>
+            </div>
+          </div>
+
           <p class="venue">Fleur de Lis Event Center</p>
           <p class="address">1645 N Causeway Blvd<br />Mandeville, Louisiana</p>
         </div>
@@ -585,7 +783,7 @@
           <h2 id="rsvp-heading">RSVP</h2>
           <div class="panel-rule" aria-hidden="true"><span class="diamond"></span></div>
           <p class="lede">Kindly respond to let us know if you can join us.</p>
-          <p class="panel-cta">Respond Here</p>
+          <p><span class="panel-cta">Respond Here<span class="cta-arrow" aria-hidden="true">&rarr;</span></span></p>
           <a
             class="panel-link"
             href="https://withjoy.com/mayer-and-risha/rsvp?utm_campaign=rsvp_page_link&amp;utm_content=top_left_link&amp;utm_medium=internal_link&amp;utm_source=legrsvp&amp;v=1"
@@ -685,6 +883,54 @@
 
         tick();
         timer = window.setInterval(tick, 500);
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Add to Calendar: reveal Google / Apple / Outlook choices.
+        // All-day event on February 17, 2027 until times are final.
+        var toggle = document.getElementById("add-calendar-toggle");
+        var options = document.getElementById("add-calendar-options");
+        var apple = document.getElementById("add-calendar-apple");
+        if (!toggle || !options) return;
+
+        toggle.addEventListener("click", function () {
+          var open = options.hidden;
+          options.hidden = !open;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+
+        // Apple Calendar: hand over a standard .ics file.
+        if (apple) {
+          apple.addEventListener("click", function () {
+            var ics = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//Mayer & Risha//Wedding//EN",
+              "BEGIN:VEVENT",
+              "UID:mayer-and-risha-wedding-20270217@mayerandrisha.com",
+              "DTSTAMP:20261228T000000Z",
+              "DTSTART;VALUE=DATE:20270217",
+              "DTEND;VALUE=DATE:20270218",
+              "SUMMARY:Mayer & Risha's Wedding",
+              "LOCATION:Fleur de Lis Event Center\\, 1645 N Causeway Blvd\\, Mandeville\\, LA",
+              "DESCRIPTION:Save the date — Mayer & Risha\\nWednesday\\, February 17\\, 2027 · Yud Adar Alef\\, 5787\\nFleur de Lis Event Center\\, 1645 N Causeway Blvd\\, Mandeville\\, Louisiana\\nhttps://mayerandrisha.com",
+              "URL:https://mayerandrisha.com",
+              "END:VEVENT",
+              "END:VCALENDAR"
+            ].join("\r\n");
+            var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement("a");
+            link.href = url;
+            link.download = "Mayer-and-Risha-Wedding.ics";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          });
+        }
       })();
     </script>
   </body>
