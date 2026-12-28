@@ -431,10 +431,11 @@
       }
 
       /* The date and the venue/address are each one quiet
-         button: tapping either opens the same choices as the
-         small explicit link beneath it (Add to Calendar /
-         Get Directions). No chrome of their own — the links
-         below carry the affordance. */
+         link: tapping either does the same thing as the small
+         explicit link beneath it (Add to Calendar /
+         Get Directions), going straight to the guest's own
+         calendar or maps app. No chrome of their own — the
+         links below carry the affordance. */
       .detail-block {
         display: block;
         margin: 0 auto;
@@ -442,6 +443,7 @@
         font: inherit;
         color: inherit;
         text-align: center;
+        text-decoration: none;
         background: none;
         border: 0;
         cursor: pointer;
@@ -485,10 +487,10 @@
          for both small, explicit links under the date and the
          address — discreet bronze-gold text links with matching
          icons and spacing, so neither competes with RSVP.
-         Each opens its choices (Google / Apple / Outlook for
-         the calendar; Google / Apple Maps for directions).
-         The calendar event is all-day until the wedding times
-         are finalised. ── */
+         No chooser menu: each link goes straight to the
+         guest's own app for their device (see the script at
+         the foot of the page). The calendar event is all-day
+         until the wedding times are finalised. ── */
       .detail-action {
         margin-top: clamp(12px, 2vh, 18px);
       }
@@ -504,6 +506,7 @@
         text-indent: 0.3em;
         text-transform: uppercase;
         color: var(--bronze-soft);
+        text-decoration: none;
         background: none;
         border: 0;
         border-bottom: 1px solid rgba(124, 90, 45, 0.35);
@@ -516,63 +519,13 @@
         flex: none;
         margin-left: -0.3em;
       }
-      .detail-action-toggle:hover,
-      .detail-action-toggle[aria-expanded="true"] {
+      .detail-action-toggle:hover {
         color: var(--bronze-deep);
         border-bottom-color: rgba(124, 90, 45, 0.75);
       }
       .detail-action-toggle:focus-visible {
         outline: 1px solid rgba(124, 90, 45, 0.6);
         outline-offset: 3px;
-      }
-      .detail-options {
-        margin-top: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 6px 14px;
-        font-size: clamp(0.95rem, 3.6vw, 1.12rem);
-        font-style: italic;
-        font-weight: 500;
-      }
-      .detail-options[hidden] { display: none; }
-      .detail-options a,
-      .detail-options button {
-        padding: 6px 4px;
-        font: inherit;
-        color: var(--bronze);
-        background: none;
-        border: 0;
-        text-decoration: underline;
-        text-decoration-color: rgba(124, 90, 45, 0.4);
-        text-underline-offset: 4px;
-        cursor: pointer;
-      }
-      .detail-options a:hover,
-      .detail-options button:hover {
-        color: var(--bronze-deep);
-        text-decoration-color: rgba(124, 90, 45, 0.8);
-      }
-      .detail-options a:focus-visible,
-      .detail-options button:focus-visible {
-        outline: 1px solid rgba(124, 90, 45, 0.6);
-        outline-offset: 2px;
-      }
-      .detail-options .dot {
-        width: 5px;
-        height: 5px;
-        transform: rotate(45deg);
-        background: rgba(124, 90, 45, 0.55);
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        .detail-options:not([hidden]) {
-          animation: detail-options-in 0.3s ease both;
-        }
-        @keyframes detail-options-in {
-          from { opacity: 0; transform: translateY(-4px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
       }
 
       .venue-block {
@@ -744,97 +697,77 @@
         <div class="details">
           <div class="details-rule" aria-hidden="true"><span class="diamond"></span></div>
 
-          <!-- The date itself is clickable, opening the same
-               Add to Calendar choices as the link beneath it.
-               All-day event on February 17, 2027 until the
-               wedding times are finalised. -->
-          <button
+          <!-- The date itself is clickable, doing the same as
+               the Add to Calendar link beneath it: straight to
+               the guest's own calendar for their device (the
+               script at the foot of the page points these links
+               at Apple Calendar on Apple devices; the Google
+               Calendar link below is the default elsewhere and
+               the no-script fallback). All-day event on
+               February 17, 2027 until the wedding times are
+               finalised. -->
+          <a
             class="detail-block"
-            type="button"
-            data-detail-toggle="add-calendar-options"
-            aria-expanded="false"
-            aria-controls="add-calendar-options"
+            data-calendar-link
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mayer+%26+Risha%27s+Wedding&amp;dates=20270217%2F20270218&amp;details=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Wednesday, February 17, 2027, Yud Adar Alef, 5787 — add to calendar"
           >
             <span class="date">Wednesday<span class="sep" aria-hidden="true">·</span>February 17, 2027</span>
             <span class="date-hebrew">Yud Adar Alef, 5787</span>
-          </button>
+          </a>
 
           <div class="detail-action">
-            <button
+            <a
               class="detail-action-toggle"
-              id="add-calendar-toggle"
-              type="button"
-              data-detail-toggle="add-calendar-options"
-              aria-expanded="false"
-              aria-controls="add-calendar-options"
+              data-calendar-link
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mayer+%26+Risha%27s+Wedding&amp;dates=20270217%2F20270218&amp;details=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
                 <path d="M3.5 9.5h17M8 3v4M16 3v4" />
               </svg>
               Add to Calendar
-            </button>
-            <div class="detail-options" id="add-calendar-options" hidden>
-              <a
-                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mayer+%26+Risha%27s+Wedding&amp;dates=20270217%2F20270218&amp;details=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Google Calendar</a>
-              <span class="dot" aria-hidden="true"></span>
-              <button type="button" id="add-calendar-apple">Apple Calendar</button>
-              <span class="dot" aria-hidden="true"></span>
-              <a
-                href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Mayer+%26+Risha%27s+Wedding&amp;startdt=2027-02-17&amp;enddt=2027-02-18&amp;allday=true&amp;body=Save+the+date+%E2%80%94+Mayer+%26+Risha%0AWednesday%2C+February+17%2C+2027+%C2%B7+Yud+Adar+Alef%2C+5787%0AFleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+Louisiana%0Ahttps%3A%2F%2Fmayerandrisha.com&amp;location=Fleur+de+Lis+Event+Center%2C+1645+N+Causeway+Blvd%2C+Mandeville%2C+LA"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Outlook</a>
-            </div>
+            </a>
           </div>
 
-          <!-- The venue and address are clickable too, opening
-               the same Get Directions choices as the link
-               beneath them. -->
-          <button
+          <!-- The venue and address are clickable too, doing
+               the same as the Get Directions link beneath them:
+               straight to the guest's own maps app for their
+               device (the script at the foot of the page points
+               these links at Apple Maps on Apple devices and
+               the default maps app on Android; the Google Maps
+               link below is the default elsewhere and the
+               no-script fallback). -->
+          <a
             class="detail-block venue-block"
-            type="button"
-            data-detail-toggle="directions-options"
-            aria-expanded="false"
-            aria-controls="directions-options"
+            data-directions-link
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Fleur de Lis Event Center, 1645 N Causeway Blvd, Mandeville, Louisiana — get directions"
           >
             <span class="venue">Fleur de Lis Event Center</span>
             <span class="address">1645 N Causeway Blvd<br />Mandeville, Louisiana</span>
-          </button>
+          </a>
 
           <div class="detail-action">
-            <button
+            <a
               class="detail-action-toggle"
-              id="directions-toggle"
-              type="button"
-              data-detail-toggle="directions-options"
-              aria-expanded="false"
-              aria-controls="directions-options"
+              data-directions-link
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21Z" />
                 <circle cx="12" cy="10.8" r="2.3" />
               </svg>
               Get Directions
-            </button>
-            <div class="detail-options" id="directions-options" hidden>
-              <a
-                href="https://www.google.com/maps/dir/?api=1&amp;destination=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Google Maps</a>
-              <span class="dot" aria-hidden="true"></span>
-              <a
-                href="https://maps.apple.com/?daddr=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Apple Maps</a>
-            </div>
+            </a>
           </div>
         </div>
 
@@ -975,68 +908,57 @@
 
     <script>
       (function () {
-        // Add to Calendar / Get Directions: reveal the choices.
-        // Each set has two triggers — the date or address block
-        // itself, and the small explicit link beneath it — kept
-        // in sync; opening one set closes the other.
-        // Calendar event is all-day on February 17, 2027 until
-        // times are final.
-        var toggles = document.querySelectorAll("[data-detail-toggle]");
-        var apple = document.getElementById("add-calendar-apple");
+        // Add to Calendar / Get Directions go straight to the
+        // guest's own app — no chooser menu. A web page cannot
+        // read which calendar or maps app someone prefers, so
+        // the links follow the device, which is where that
+        // preference normally lives:
+        //   Apple devices (iPhone, iPad, Mac) — the .ics file
+        //     opens in Apple Calendar; directions open in
+        //     Apple Maps.
+        //   Android — Google Calendar; a geo: link, which
+        //     Android hands to the guest's default maps app
+        //     (or asks once if none is set).
+        //   Everything else (Windows, Linux, …) — Google
+        //     Calendar and Google Maps, which is also what
+        //     the links in the markup already point at, so
+        //     they still work with scripting off.
+        // The event is all-day on February 17, 2027 until the
+        // wedding times are finalised.
+        var ua = navigator.userAgent || "";
+        var platform = navigator.platform || "";
+        var isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var isApple = isIOS || /Mac/.test(platform) || /Macintosh/.test(ua);
+        var isAndroid = /Android/.test(ua);
 
-        function setOpen(optionsId, open) {
-          var options = document.getElementById(optionsId);
-          if (!options) return;
-          options.hidden = !open;
-          toggles.forEach(function (toggle) {
-            if (toggle.getAttribute("data-detail-toggle") === optionsId) {
-              toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        function point(selector, href, sameTab) {
+          document.querySelectorAll(selector).forEach(function (link) {
+            link.href = href;
+            if (sameTab) {
+              // Let the OS hand the link to its app directly,
+              // without leaving a blank tab behind.
+              link.removeAttribute("target");
+              link.removeAttribute("rel");
             }
           });
         }
 
-        toggles.forEach(function (toggle) {
-          toggle.addEventListener("click", function () {
-            var optionsId = toggle.getAttribute("data-detail-toggle");
-            var options = document.getElementById(optionsId);
-            if (!options) return;
-            var open = options.hidden;
-            ["add-calendar-options", "directions-options"].forEach(function (id) {
-              if (id !== optionsId) setOpen(id, false);
-            });
-            setOpen(optionsId, open);
-          });
-        });
-
-        // Apple Calendar: hand over a standard .ics file.
-        if (apple) {
-          apple.addEventListener("click", function () {
-            var ics = [
-              "BEGIN:VCALENDAR",
-              "VERSION:2.0",
-              "PRODID:-//Mayer & Risha//Wedding//EN",
-              "BEGIN:VEVENT",
-              "UID:mayer-and-risha-wedding-20270217@mayerandrisha.com",
-              "DTSTAMP:20261228T000000Z",
-              "DTSTART;VALUE=DATE:20270217",
-              "DTEND;VALUE=DATE:20270218",
-              "SUMMARY:Mayer & Risha's Wedding",
-              "LOCATION:Fleur de Lis Event Center\\, 1645 N Causeway Blvd\\, Mandeville\\, LA",
-              "DESCRIPTION:Save the date — Mayer & Risha\\nWednesday\\, February 17\\, 2027 · Yud Adar Alef\\, 5787\\nFleur de Lis Event Center\\, 1645 N Causeway Blvd\\, Mandeville\\, Louisiana\\nhttps://mayerandrisha.com",
-              "URL:https://mayerandrisha.com",
-              "END:VEVENT",
-              "END:VCALENDAR"
-            ].join("\r\n");
-            var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-            var url = URL.createObjectURL(blob);
-            var link = document.createElement("a");
-            link.href = url;
-            link.download = "Mayer-and-Risha-Wedding.ics";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          });
+        if (isApple) {
+          point("[data-calendar-link]", "data:application/octet-stream;base64,QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL01heWVyICYgUmlzaGEvL1dlZGRpbmcvL0VODQpCRUdJTjpWRVZFTlQNClVJRDptYXllci1hbmQtcmlzaGEtd2VkZGluZy0yMDI3MDIxN0BtYXllcmFuZHJpc2hhLmNvbQ0KRFRTVEFNUDoyMDI2MTIyOFQwMDAwMDBaDQpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNzAyMTcNCkRURU5EO1ZBTFVFPURBVEU6MjAyNzAyMTgNClNVTU1BUlk6TWF5ZXIgJiBSaXNoYSdzIFdlZGRpbmcNCkxPQ0FUSU9OOkZsZXVyIGRlIExpcyBFdmVudCBDZW50ZXJcLCAxNjQ1IE4gQ2F1c2V3YXkgQmx2ZFwsIE1hbmRldmlsbGVcLCBMQQ0KREVTQ1JJUFRJT046U2F2ZSB0aGUgZGF0ZSDigJQgTWF5ZXIgJiBSaXNoYVxuV2VkbmVzZGF5XCwgRmVicnVhcnkgMTdcLCAyMDI3IMK3IFl1ZCBBZGFyIEFsZWZcLCA1Nzg3XG5GbGV1ciBkZSBMaXMgRXZlbnQgQ2VudGVyXCwgMTY0NSBOIENhdXNld2F5IEJsdmRcLCBNYW5kZXZpbGxlXCwgTG91aXNpYW5hXG5odHRwczovL21heWVyYW5kcmlzaGEuY29tDQpVUkw6aHR0cHM6Ly9tYXllcmFuZHJpc2hhLmNvbQ0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K", true);
+          point(
+            "[data-directions-link]",
+            "https://maps.apple.com/?daddr=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA",
+            isIOS
+          );
+        } else if (isAndroid) {
+          // Calendar links already point at Google Calendar.
+          point(
+            "[data-directions-link]",
+            "geo:0,0?q=Fleur%20de%20Lis%20Event%20Center%2C%201645%20N%20Causeway%20Blvd%2C%20Mandeville%2C%20LA",
+            true
+          );
         }
       })();
     </script>
