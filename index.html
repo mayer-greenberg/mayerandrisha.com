@@ -33,9 +33,9 @@
          the corners, antique bronze-gold type, script names.
          The wedding details live once, in the hero under the
          names. Below it, each part of the site is its own full
-         panel guests scroll to: RSVP first, Registry right under
-         it. Registry is "coming soon" for now; the RSVP box
-         links out to WithJoy.
+         panel guests scroll to: RSVP first, then Registry,
+         Hospitality, and Hotel Reservations. Those three are
+         "coming soon" for now; the RSVP box links out to WithJoy.
          When a section is ready, replace its
          .coming-soon block with the real content, reusing these
          variables and type styles so the site grows as one piece.
@@ -480,8 +480,9 @@
         line-height: 1.1;
         color: var(--bronze-deep);
       }
-      /* ── Desktop: RSVP beside Registry. Below this width the
-         boxes stack one by one, in the same order. */
+      /* ── Desktop: the boxes two by two (RSVP beside Registry,
+         Hospitality beside Hotel Reservations). Below this
+         width they stack one by one, in the same order. */
       @media (min-width: 820px) {
         .panels {
           display: grid;
@@ -508,6 +509,9 @@
         .panel { padding: 44px 22px; }
         .panel::before { inset: 7px; }
         .panel h2 { letter-spacing: 0.24em; text-indent: 0.24em; }
+        /* "Hotel Reservations" is the longest heading; ease it
+           down so it stays on one line on narrow phones. */
+        #hotels h2 { font-size: 1.12rem; letter-spacing: 0.17em; text-indent: 0.17em; }
       }
 
       /* Short / landscape viewports: keep the whole card in view. */
@@ -572,8 +576,9 @@
       </section>
 
       <!-- The sections, one panel each, down the page:
-           RSVP first, Registry right under it.
-           The date, venue, and address appear only in the hero. -->
+           RSVP first, then Registry, Hospitality, and
+           Hotel Reservations. The date, venue, and address
+           appear only in the hero. -->
       <div class="panels">
 
         <section class="panel panel--link" id="rsvp" aria-labelledby="rsvp-heading">
@@ -594,6 +599,20 @@
           <h2 id="registry-heading">Registry</h2>
           <div class="panel-rule" aria-hidden="true"><span class="diamond"></span></div>
           <p class="lede">Registry details will be shared here.</p>
+          <p class="coming-soon">Coming Soon</p>
+        </section>
+
+        <section class="panel" id="hospitality" aria-labelledby="hospitality-heading">
+          <h2 id="hospitality-heading">Hospitality</h2>
+          <div class="panel-rule" aria-hidden="true"><span class="diamond"></span></div>
+          <p class="lede">Hospitality details will be shared here.</p>
+          <p class="coming-soon">Coming Soon</p>
+        </section>
+
+        <section class="panel" id="hotels" aria-labelledby="hotels-heading">
+          <h2 id="hotels-heading">Hotel Reservations</h2>
+          <div class="panel-rule" aria-hidden="true"><span class="diamond"></span></div>
+          <p class="lede">A block of rooms at a special wedding rate will be shared here.</p>
           <p class="coming-soon">Coming Soon</p>
         </section>
 
