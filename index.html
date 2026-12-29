@@ -61,8 +61,9 @@
          The wedding details live once, in the hero under the
          names. Below it, each part of the site is its own full
          panel guests scroll to: RSVP first, then Registry,
-         Hospitality, and Hotel Reservations. Those three are
-         "coming soon" for now; the RSVP box links out to WithJoy.
+         Hospitality, and Hotel Reservations. Hospitality and
+         Hotel Reservations are "coming soon" for now; the RSVP
+         box links out to WithJoy and the Registry box to Zola.
          When a section is ready, replace its
          .coming-soon block with the real content, reusing these
          variables and type styles so the site grows as one piece.
@@ -313,7 +314,8 @@
         margin-left: 0.55em;
       }
 
-      /* A panel that is itself a link (the RSVP box, out to WithJoy):
+      /* A panel that is itself a link (RSVP out to WithJoy,
+         Registry out to Zola):
          an invisible anchor stretched over the whole panel, so the
          entire box is tappable. */
       .panel--link {
@@ -813,11 +815,18 @@
           ></a>
         </section>
 
-        <section class="panel" id="registry" aria-labelledby="registry-heading">
+        <section class="panel panel--link" id="registry" aria-labelledby="registry-heading">
           <h2 id="registry-heading">Registry</h2>
           <div class="panel-rule" aria-hidden="true"><span class="diamond"></span></div>
-          <p class="lede">Registry details will be shared here.</p>
-          <p class="coming-soon">Coming Soon</p>
+          <p class="lede">Browse our registry on Zola.</p>
+          <p><span class="panel-cta">View Registry<span class="cta-arrow" aria-hidden="true">&rarr;</span></span></p>
+          <a
+            class="panel-link"
+            href="https://www.zola.com/registry/mayerandrisha"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Mayer and Risha's wedding registry on Zola (opens in a new tab)"
+          ></a>
         </section>
 
         <section class="panel" id="hospitality" aria-labelledby="hospitality-heading">
